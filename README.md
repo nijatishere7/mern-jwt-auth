@@ -1,51 +1,76 @@
-**🔐 MERN JWT Authentication System**
+# MERN JWT Auth
 
-A modern and fully functional authentication system built with the MERN stack.
-This project includes user registration, login, JWT-based authentication, password hashing, and real-time notifications.
+Full-stack MERN authentication app with registration, login, bcrypt password hashing and JWT tokens.
 
-**🚀 Features**
+## Project Overview
 
-* ✅ User Registration
-* ✅ User Login
-* ✅ Password Hashing with bcrypt
-* ✅ JWT Authentication
-* ✅ Protected Backend Routes
-* ✅ Error Handling
-* ✅ SweetAlert2 Success Alerts
-* ✅ React Hot Toast Notifications
-* ✅ Clean & Responsive UI (Tailwind CSS)
+**MERN JWT Auth** is a sign-up and sign-in system: users register with a name, email and password, log in, and receive a JWT that the client stores for later API calls. The UI is a single animated card that slides between the login and registration forms.
 
-**🛠 Tech Stack**
+This project was designed and developed end-to-end, including the React UI, the Express REST API, the MongoDB user model and the JWT authentication flow.
 
-**Frontend**
+## Tech Stack
 
-* React
-* Tailwind CSS
-* React Icons
-* SweetAlert2
-* React Hot Toast
+### Frontend
+- React 19
+- Vite
+- Tailwind CSS v4
+- React Hot Toast, SweetAlert2
+- React Icons
 
-**Backend**
+### Backend
+- Node.js
+- Express 5
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Bcrypt
 
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose
-* bcryptjs
-* JSON Web Token (JWT)
-* CORS
-* dotenv
+## How It Works
 
-**🔐 Authentication Flow**
+1. A user registers with name, email and password; the API rejects duplicate emails and hashes the password with bcrypt.
+2. On login, the API compares the password hash and returns the user profile with a JWT (7-day expiry).
+3. The client saves the token in `localStorage` and shows a success toast or dialog.
 
-1. User submits login/register form
-2. Backend validates credentials
-3. Password is hashed using bcrypt
-4. JWT token is generated
-5. Token is stored in localStorage
-6. Protected routes verify token
+## Platform Features
 
-**📌 Author**
+### Authentication
+- Register and login endpoints with clear error messages
+- Passwords hashed with bcrypt (10 salt rounds) in a Mongoose `pre("save")` hook
+- JWT signed with `JWT_SECRET`, valid for 7 days
+- `protect` middleware that verifies `Authorization: Bearer <token>`, ready for private routes
 
-**Nicat Allahverdiyev**  
-MERN Stack Developer
+### Interface
+- Sliding login / registration panels with a 1.2 s transition
+- Responsive layout from mobile to desktop
+- Toast messages for login, dialog for successful registration
+- Social login buttons and "Forgot password?" link (UI only)
+
+## Main Pages
+
+### App
+- `/` — Login / registration card
+
+### API
+- `POST /api/auth/register` — Create an account
+- `POST /api/auth/login` — Sign in and receive a JWT
+
+## Quick Start
+
+Requires **Node.js 20+** and a MongoDB database.
+
+```powershell
+# Backend
+cd server
+npm install
+# create .env with: PORT=3001, MONGO_URI=<your MongoDB URI>, JWT_SECRET=<long random string>
+npm start                # http://localhost:3001
+
+# Frontend
+cd ../client
+npm install
+npm run dev              # http://localhost:5173
+```
+
+## Author
+
+**Nijat Allahverdiyev** — Full Stack Developer
